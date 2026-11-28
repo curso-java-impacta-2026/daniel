@@ -45,7 +45,7 @@ public class FilmeDAO {
 	}
 	
 	public List<Filme> select() throws SQLException{
-		String sql = "SELECT id, titulo, diretores, nota, duracao, ano, generos, numVotos, url FROM tb_filmes ORDER BY titulo";
+		String sql = "SELECT id, titulo, diretores, nota, duracao, ano, generos, numVotos, url FROM tb_filmes ORDER BY id";
 		List<Filme> filmes = new ArrayList<>();
 		
 		try(Connection con = conexao.getConnection();PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()){

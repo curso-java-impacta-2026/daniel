@@ -53,7 +53,7 @@ public class TesteCatalogo {
 					montarTitulo("CATALOGO DE FILMES");
 					List<Filme> lista = controller.listaFilmes();
 					
-					System.out.println(" |  TITULO |  ID  |  DIRETOR  |  NOTA  |  DURAÇÃO  |  ANO  |  GENERO  | N. VOTOS  |  URL ");
+					System.out.println(" |  ID |  TITULO  |  DIRETOR  |  NOTA  |  DURAÇÃO  |  ANO  |  GENERO  | N. VOTOS  |  URL ");
 				
 					lista.forEach((f) -> {
 						System.out.print("\n [" +f.getId()+"]");
@@ -72,7 +72,23 @@ public class TesteCatalogo {
 				} case "3": {
 					montarTitulo("ATUALIZAR FILME");
 					
-					System.out.println("Digite o id do filme a ser modificado: "); int id = Integer.parseInt(scan.next());
+					List<Filme> lista = controller.listaFilmes();
+					
+					System.out.println("-- LISTA DE FILMES --");
+					System.out.println(" |  ID  |  TITULO  |");
+					lista.forEach((f) -> {
+						System.out.print("\n [" +f.getId()+"]");
+						System.out.print(" | " +f.getTitulo()+" | ");
+						
+					});
+					
+					System.out.println("\nDigite o id do filme a ser modificado: "); int id = Integer.parseInt(scan.next());
+					Filme sel = null;
+					for(Filme f: lista) {
+						if(f.getId() == id) {sel = f;break;}
+					}
+					
+					if (sel == null) {System.out.println("FILME NÃO ENCONTRADO"); break;} 
 					
 					
 					Filme f = new Filme();
@@ -90,21 +106,33 @@ public class TesteCatalogo {
 					break;
 				} case "4": {
 					montarTitulo("EXCLUIR FILME");
-					System.out.println("Digite o id do filme a ser DELETADO: "); int id = Integer.parseInt(scan.next());
 					
-					if (controller.deletarFilme(id) == 1) System.out.println("Filme DELETADO!"); else System.out.println("ERRO");
+					List<Filme> lista = controller.listaFilmes();
+					
+					System.out.println("-- LISTA DE FILMES --");
+					System.out.println(" |  ID  |  TITULO  |");
+					lista.forEach((f) -> {
+						System.out.print("\n [" +f.getId()+"]");
+						System.out.print(" | " +f.getTitulo()+" | ");
+						
+					});
+					
+					System.out.println("\nDigite o id do filme a ser excluido: "); int id = Integer.parseInt(scan.next());
+					Filme sel = null;
+					for(Filme f: lista) {
+						if(f.getId() == id) {sel = f;break;}
+					}
+					
+					if (sel == null) {System.out.println("FILME NÃO ENCONTRADO"); break;} 
+					
+					
+					
+					if (controller.deletarFilme(id) == 1) System.out.println("Filme EXCLUIDO!"); else System.out.println("ERRO");
 					
 					break;
 				} case "0": {
-					montarTitulo("DESEJA MESMO SAIR??");
-					System.out.println("Y / N ->: "); String resp = scan.next();
-					
-					if (resp == "Y") {
-						scan.close();
-						return;
-					}
-					
-					break;
+					System.out.println("--FIM DO PROGRAMA--");
+					return;
 				}
 				default:
 					System.out.println("ERRO, R U FUCKING STUPID?");
