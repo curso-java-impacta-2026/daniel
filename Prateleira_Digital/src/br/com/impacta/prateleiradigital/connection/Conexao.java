@@ -18,9 +18,13 @@ public class Conexao {
 		
 		
 		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
 			this.con =DriverManager.getConnection(url, user, password);
 			return con;
 		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (ClassNotFoundException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
